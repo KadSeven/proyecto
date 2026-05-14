@@ -1,0 +1,29 @@
+<?php
+
+use Illuminate\Database\Migrations\Migration;
+use Illuminate\Database\Schema\Blueprint;
+use Illuminate\Support\Facades\Schema;
+
+return new class extends Migration
+{
+    public function up(): void
+    {
+        Schema::create('facturas', function (Blueprint $table) {
+            $table->id();
+            $table->foreignId('cliente_id')->constrained('clientes')->onDelete('restrict');
+            $table->date('fecha');
+            $table->decimal('total', 10, 2)->default(0);
+            $table->string('tipopago');
+            $table->decimal('saldopendiente', 10, 2)->default(0);
+            $table->string('estado');
+            $table->string('registrado_por')->nullable();
+            $table->softDeletes();
+            $table->timestamps();
+        });
+    }
+
+    public function down(): void
+    {
+        Schema::dropIfExists('facturas');
+    }
+};

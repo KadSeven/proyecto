@@ -1,33 +1,39 @@
-<!DOCTYPE html>
-<html lang="es">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Iniciar Sesión / Registrarse</title>
-    <script src="https://cdn.tailwindcss.com"></script>
-</head>
-<body class="bg-gradient-to-br from-blue-50 to-indigo-100 min-h-screen flex items-center justify-center p-4">
-    <div class="bg-white rounded-2xl shadow-2xl p-8 w-full max-w-md border border-gray-200">
-        <div class="text-center mb-8">
-            <h1 class="text-3xl font-bold text-gray-900 mb-2">Bienvenido</h1>
-            <p class="text-gray-600">Elige una opción para continuar</p>
-        </div>
-        
-        <div class="space-y-4">
-            <a href="{{ route('register') }}" 
-               class="block w-full bg-green-600 hover:bg-green-700 text-white font-semibold py-4 px-6 rounded-xl text-lg text-center transition-all duration-200 transform hover:scale-105 shadow-lg hover:shadow-xl">
-                📝 Registrarse
-            </a>
+@extends('layouts.app_authentication')
+
+@section('title', 'Bienvenido')
+
+@section('content')
+    <div class="login-box">
+        <div class="card card-outline card-primary">
+            <div class="card-header text-center">
+                {{-- Logo de la empresa --}}
+                <img src="{{ asset('backend/dist/img/logo_audysoft.png') }}" alt="Logo" class="img-fluid">
+            </div>
             
-            <a href="{{ route('login') }}" 
-               class="block w-full bg-blue-600 hover:bg-blue-700 text-white font-semibold py-4 px-6 rounded-xl text-lg text-center transition-all duration-200 transform hover:scale-105 shadow-lg hover:shadow-xl">
-                🔑 Iniciar Sesión
-            </a>
+            <div class="card-body">
+                <div class="text-center mb-4">
+                    <h3 class="font-weight-light uppercase tracking-widest">{{ __('Bienvenido') }}</h3>
+                    <hr style="width: 50px; border-top: 3px solid #007bff;">
+                </div>
+
+                <p class="login-box-msg">Selecciona una opción para continuar</p>
+
+                <div class="social-auth-links text-center mt-2 mb-3">
+                    {{-- Botón de Iniciar Sesión --}}
+                    <a href="{{ route('login') }}" class="btn btn-block btn-primary py-2">
+                        <i class="fas fa-sign-in-alt mr-2"></i> {{ __('Iniciar Sesión') }}
+                    </a>
+                    
+                    <div class="text-center my-3">
+                        <span class="text-muted">o</span>
+                    </div>
+
+                    {{-- Enlace de Registro --}}
+                    <a href="{{ route('register') }}" class="btn btn-block btn-outline-secondary py-2">
+                        {{ __('¿No tienes cuenta? Regístrate') }}
+                    </a>
+                </div>
+            </div>
+            </div>
         </div>
-        
-        <div class="mt-8 text-center">
-            <p class="text-sm text-gray-500">¿Problemas? <a href="#" class="text-blue-600 hover:underline">Contáctanos</a></p>
-        </div>
-    </div>
-</body>
-</html>
+@endsection
